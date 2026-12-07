@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korzinka — O‘zbekistonning yetakchi onlayn supermarketi | korzinka.uz</title>
+  <meta name="description" content="Korzinka onlayn supermarketi: yangi meva-sabzavotlar, go‘sht, sut mahsulotlari, non, ichimliklar va maishiy tovarlar. Toshkent va O‘zbekiston bo‘ylab tezkor yetkazib berish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <button type="button" class="location-btn" id="openLocationBtn" aria-label="Hududni tanlash">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <span class="location-label">Yetkazish hududi:</span>
+          <strong id="selectedLocationText">Toshkent, Chilonzor tumani</strong>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="utility-pills">
+          <span class="utility-pill">
+            <span class="dot-green"></span> 45 daqiqada yetkazish
+          </span>
+          <a href="#delivery-faq" class="utility-link">Narxiga Javob</a>
+          <a href="#weekly-offers" class="utility-link">Yanada arzon narx</a>
+        </div>
+      </div>
+      <div class="utility-right">
+        <a href="tel:+998781401414" class="utility-phone">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+998 78 140 14 14</span>
+        </a>
+        <span class="lang-badge" title="O‘zbek tili (Lotin)">O‘Z</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <div class="header-brand-group">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+
+        <a href="#top" class="brand-logo" aria-label="Korzinka bosh sahifa">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="12" fill="url(#korzinkaGrad)"/>
+              <path d="M11 16h18l-2 12H13L11 16z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M15.5 16l3.5-5.5M24.5 16L21 10.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M16.5 20.5v4M20 20.5v4M23.5 20.5v4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="korzinkaGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00A651"/>
+                  <stop offset="1" stop-color="#007D3A"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">korzinka</span>
+            <span class="brand-tag">market &amp; go</span>
+          </span>
+        </a>
+
+        <!-- Categories Dropdown Trigger -->
+        <div class="catalog-dropdown-wrap" id="catalogDropdownWrap">
+          <button type="button" class="catalog-trigger-btn" id="catalogDropdownBtn" aria-expanded="false" aria-controls="categoriesDropdown">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Katalog</span>
+            <svg class="icon-xs chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="categories-dropdown" id="categoriesDropdown" role="menu" aria-label="Mahsulot toifalari">
+            <div class="dropdown-header">
+              <strong>Barcha bo‘limlar</strong>
+              <button type="button" class="dropdown-all-btn" data-category="all">Hammasini ko‘rish</button>
+            </div>
+            <div class="dropdown-grid" id="dropdownCategoryList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="search-wrapper" id="searchWrapper">
+        <form class="search-form" id="searchForm" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Mahsulot, brend yoki toifani qidiring (masalan: sut, olma, kolbasa)..."
+            autocomplete="off"
+            aria-label="Mahsulotlarni qidirish"
+          >
+          <button type="button" class="search-clear-btn hidden" id="searchClearBtn" aria-label="Qidiruvni tozalash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+          <button type="submit" class="search-submit-btn">Topish</button>
+        </form>
+        <div class="search-suggestions hidden" id="searchSuggestions" role="listbox" aria-label="Qidiruv takliflari"></div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button type="button" class="header-action-btn" id="openFavoritesBtn" aria-label="Sevimlilar sahifasiga o‘tish">
+          <span class="action-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="action-badge hidden" id="favoritesCountBadge">0</span>
+          </span>
+          <span class="action-label">Sevimlilar</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="openAuthBtn" aria-label="Kirish yoki ro‘yxatdan o‘tish">
+          <span class="action-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <span class="action-label" id="authBtnLabel">Kirish</span>
+        </button>
+
+        <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Savatni ochish">
+          <span class="cart-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="cart-count-pill" id="cartCountBadge">0</span>
+          </span>
+          <span class="cart-btn-info">
+            <span class="cart-btn-title">Savat</span>
+            <span class="cart-btn-total" id="headerCartTotal">0 so‘m</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Menu -->
+    <nav class="main-nav" aria-label="Asosiy navigatsiya">
+      <div class="container main-nav-inner">
+        <ul class="nav-list">
+          <li><a href="#top" class="nav-link active" data-nav="home">Bosh sahifa</a></li>
+          <li><a href="#catalog-section" class="nav-link" data-nav="catalog">Katalog (64+)</a></li>
+          <li><a href="#weekly-offers" class="nav-link nav-link-hot" data-nav="weekly">Hafta aksiyalari</a></li>
+          <li><a href="#popular-products" class="nav-link" data-nav="popular">Ommabop</a></li>
+          <li><a href="#new-arrivals" class="nav-link" data-nav="new">Yangi kelganlar</a></li>
+          <li><a href="#best-sellers" class="nav-link" data-nav="best">Eng ko‘p sotilgan</a></li>
+          <li><a href="#special-discounts" class="nav-link" data-nav="discounts">Maxsus chegirmalar</a></li>
+          <li><a href="#favorites-section" class="nav-link" data-nav="favorites">Sevimlilar</a></li>
+          <li><a href="#delivery-faq" class="nav-link" data-nav="faq">Yetkazib berish &amp; FAQ</a></li>
+        </ul>
+        <div class="nav-promo-tag">
+          <span class="korzinka-plus-chip">Korzinka Plus</span>
+          <span>1% dan 3% gacha keshbek</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop hidden" id="mobileDrawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobil navigatsiya">
+    <div class="mobile-drawer-head">
+      <span class="brand-name">korzinka</span>
+      <button type="button" class="icon-close-btn" id="closeMobileMenuBtn" aria-label="Menyuni yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-drawer-body">
+      <button type="button" class="mobile-location-btn" id="mobileLocationBtn">
+        <span>Hudud: <strong id="mobileLocationText">Toshkent, Chilonzor tumani</strong></span>
+        <span>O‘zgartirish</span>
+      </button>
+      <div class="mobile-nav-links">
+        <a href="#top" class="mobile-nav-link">Bosh sahifa</a>
+        <a href="#catalog-section" class="mobile-nav-link">To‘liq katalog</a>
+        <a href="#weekly-offers" class="mobile-nav-link">Hafta aksiyalari</a>
+        <a href="#popular-products" class="mobile-nav-link">Ommabop mahsulotlar</a>
+        <a href="#new-arrivals" class="mobile-nav-link">Yangi kelganlar</a>
+        <a href="#special-discounts" class="mobile-nav-link">Maxsus chegirmalar</a>
+        <a href="#favorites-section" class="mobile-nav-link">Sevimlilar</a>
+        <a href="#delivery-faq" class="mobile-nav-link">Yetkazib berish &amp; FAQ</a>
+      </div>
+      <div class="mobile-categories-block">
+        <h4>Kategoriyalar</h4>
+        <div class="mobile-cat-list" id="mobileCategoryList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Carousel Section -->
+    <section class="hero-section" aria-label="Aksiya va takliflar karuseli">
+      <div class="container">
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="hero-slides" id="heroSlides">
+            <!-- Slide 1 -->
+            <article class="hero-slide active">
+              <div class="hero-slide-content">
+                <span class="hero-badge hero-badge-red">Hafta super narxlari</span>
+                <h1>Kundalik xaridlarga 30% gacha chegirmalar!</h1>
+                <p>Korzinka bilan har hafta eng zarur oziq-ovqat, meva-sabzavot va uy-ro‘zg‘or mahsulotlarini yanada arzon narxda xarid qiling.</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn-primary-hero" data-hero-action="discounts">Aksiyalarni ko‘rish</button>
+                  <button type="button" class="btn-outline-hero" data-hero-action="catalog">Katalogga o‘tish</button>
+                </div>
+              </div>
+              <div class="hero-slide-media">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80" alt="Korzinka supermarket peshtaxtasidagi yangi sabzavot va mevalar">
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="hero-slide">
+              <div class="hero-slide-content">
+                <span class="hero-badge hero-badge-green">Yangi hosil • Har kuni</span>
+                <h1>Bog‘dan to‘g‘ri dasturxoningizga yangi mevalar</h1>
+                <p>Saralangan mahalliy va import meva-sabzavotlar har tong tekshirilib, eng sarxil ko‘rinishda yetkaziladi.</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn-primary-hero" data-hero-category="fruits-vegetables">Meva-sabzavotlar</button>
+                  <button type="button" class="btn-outline-hero" data-hero-action="weekly">Haftalik takliflar</button>
+                </div>
+              </div>
+              <div class="hero-slide-media">
+                <img src="https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1400&q=80" alt="Yangi uzilgan meva va sabzavotlar savati">
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="hero-slide">
+              <div class="hero-slide-content">
+                <span class="hero-badge hero-badge-green">Korzinka Go • Tezkor</span>
+                <h1>Eshigingizgacha 45 daqiqada tezkor yetkazib berish</h1>
+                <p>150 000 so‘mdan ortiq buyurtmalarga yetkazib berish mutlaqo bepul. Mahsulotlar harorat rejimida yetkaziladi.</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn-primary-hero" data-hero-action="popular">Hoziroq buyurtma berish</button>
+                  <button type="button" class="btn-outline-hero" data-hero-action="faq">Shartlarni o‘qish</button>
+                </div>
+              </div>
+              <div class="hero-slide-media">
+                <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1400&q=80" alt="Korzinka supermarket bo‘limi">
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="hero-slide">
+              <div class="hero-slide-content">
+                <span class="hero-badge hero-badge-red">Issiq pishiriqlar</span>
+                <h1>Har tong yangi yopilgan non va xushbo‘y kruassanlar</h1>
+                <p>Korzinka novvoyxonasidan issiqqina patir non, baget, tost noni va shirin pishiriqlar endi bir bosishda.</p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn-primary-hero" data-hero-category="bakery">Nonvoyxona bo‘limi</button>
+                  <button type="button" class="btn-outline-hero" data-hero-category="sweets-chocolate">Shirinliklar</button>
+                </div>
+              </div>
+              <div class="hero-slide-media">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80" alt="Yangi pishirilgan non va bulochkalar">
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="carousel-arrow carousel-prev" id="heroPrevBtn" aria-label="Oldingi slayd">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="carousel-arrow carousel-next" id="heroNextBtn" aria-label="Keyingi slayd">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <div class="carousel-dots" id="heroDots" role="tablist" aria-label="Slaydlar ko‘rsatkichi"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Banners Trio -->
+    <section class="promo-banners-section">
+      <div class="container">
+        <div class="promo-bento-grid">
+          <button type="button" class="promo-banner-card promo-green" data-promo-filter="discounts">
+            <div class="promo-banner-copy">
+              <span class="promo-kicker">Yanada arzon narx</span>
+              <h3>Kundalik ehtiyoj mahsulotlariga doimiy past narxlar</h3>
+              <span class="promo-cta">Tanlash &rarr;</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=1400&q=80" alt="Supermarketdagi kundalik mahsulotlar">
+          </button>
+
+          <button type="button" class="promo-banner-card promo-mint" data-promo-category="dairy">
+            <div class="promo-banner-copy">
+              <span class="promo-kicker">Sifat nazorati</span>
+              <h3>Musaffo, Lactel va Kamilka sut mahsulotlari</h3>
+              <span class="promo-cta">Ko‘rish &rarr;</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80" alt="Yangi sut va sut mahsulotlari">
+          </button>
+
+          <button type="button" class="promo-banner-card promo-red-soft" data-promo-category="household">
+            <div class="promo-banner-copy">
+              <span class="promo-kicker">Tozalik va ro‘zg‘or</span>
+              <h3>Tide, Fairy va Zewa to‘plamlariga foydali taklif</h3>
+              <span class="promo-cta">Xarid qilish &rarr;</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=80" alt="Maishiy tozalik vositalari">
+          </button>
+        </div>
+
+        <!-- Price Verification & Illustrative Notice -->
+        <div class="price-notice-bar" role="note">
+          <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <p>
+            <strong>Maʼlumot uchun:</strong> Katalogdagi mahsulot nomlari va UZS (so‘m) narxlari Korzinka ochiq katalogi asosida tuzilgan bo‘lib, qisman tanishtiruv (illustrative) xarakteriga ega. Hududingizdagi do‘konlar va Korzinka Go ilovasidagi joriy narxlar va aksiyalar farq qilishi mumkin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Categories Strip -->
+    <section class="categories-strip-section" aria-label="Mahsulot toifalari">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Mahsulot toifalari</h2>
+            <p class="section-subtitle">Kerakli bo‘limni tanlab, mahsulotlarni bir zumda saralang</p>
+          </div>
+          <a href="#catalog-section" class="section-more-link" id="resetCatToAllLink">To‘liq katalog &rarr;</a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Weekly Offers -->
+    <section class="showcase-section" id="weekly-offers">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-pill pill-red">Hafta takliflari</span>
+            <h2>Hafta super narxlari</h2>
+          </div>
+          <button type="button" class="section-more-btn" data-jump-filter="discounts">Barcha aksiyalar &rarr;</button>
+        </div>
+        <div class="product-grid" id="weeklyOffersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Popular Products -->
+    <section class="showcase-section showcase-tinted" id="popular-products">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-pill pill-green">Xaridorlar tanlovi</span>
+            <h2>Ommabop mahsulotlar</h2>
+          </div>
+          <button type="button" class="section-more-btn" data-jump-filter="all">Katalogda ko‘rish &rarr;</button>
+        </div>
+        <div class="product-grid" id="popularProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="showcase-section" id="new-arrivals">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-pill pill-emerald">Yangi kelganlar</span>
+            <h2>Peshtaxtadagi yangiliklar</h2>
+          </div>
+          <button type="button" class="section-more-btn" data-jump-filter="all">Hammasi &rarr;</button>
+        </div>
+        <div class="product-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Best-Selling Products -->
+    <section class="showcase-section showcase-tinted" id="best-sellers">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-pill pill-green">Top sotuvlar</span>
+            <h2>Eng ko‘p sotilgan mahsulotlar</h2>
+          </div>
+          <button type="button" class="section-more-btn" data-jump-filter="all">Barchasi &rarr;</button>
+        </div>
+        <div class="product-grid" id="bestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Special Discounts Banner + Cards -->
+    <section class="showcase-section" id="special-discounts">
+      <div class="container">
+        <div class="special-discount-banner">
+          <div class="special-banner-text">
+            <span class="special-tag">Narxiga Javob &bull; Maxsus chegirmalar</span>
+            <h2>Eng katta chegirmadagi saralangan mahsulotlar</h2>
+            <p>Korzinka Plus kartasi va onlayn buyurtmalar uchun har kuni yangilanadigan maxsus narxlar.</p>
+          </div>
+          <div class="special-banner-actions">
+            <button type="button" class="btn-white-solid" data-jump-filter="discounts">Chegirmalarni saralash</button>
+          </div>
+        </div>
+        <div class="product-grid" id="specialDiscountsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="showcase-section showcase-tinted" id="recommended-products">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-pill pill-emerald">Shaxsiy tanlov</span>
+            <h2>Siz uchun tavsiyalar</h2>
+          </div>
+          <button type="button" class="section-more-btn" data-jump-filter="all">Katalogga o‘tish &rarr;</button>
+        </div>
+        <div class="product-grid" id="recommendedProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Product Category Spotlight Sections -->
+    <section class="showcase-section" id="category-spotlights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Bo‘limlar bo‘yicha saralangan to‘plam</h2>
+            <p class="section-subtitle">Kategoriyalarni almashtirib eng sara mahsulotlarni darhol ko‘ring</p>
+          </div>
+        </div>
+        <div class="spotlight-tabs" id="spotlightTabs" role="tablist" aria-label="Kategoriya bo‘limlari"></div>
+        <div class="product-grid" id="spotlightProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Filterable & Sortable Catalog -->
+    <section class="catalog-section" id="catalog-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <span class="section-pill pill-green">64 ta mahsulot • 10 ta toifa</span>
+            <h2>Korzinka to‘liq mahsulotlar katalogi</h2>
+          </div>
+          <div class="catalog-meta">
+            <span id="catalogResultCount">64 ta mahsulot ko‘rsatilmoqda</span>
+          </div>
+        </div>
+
+        <!-- Filters & Sort Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="category-chips" id="catalogCategoryChips" role="group" aria-label="Toifalar bo‘yicha filtrlash"></div>
+
+          <div class="toolbar-controls">
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterDiscountOnly">
+              <span>Faqat chegirmadagilar</span>
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterInStockOnly">
+              <span>Faqat mavjudlari</span>
+            </label>
+
+            <div class="sort-select-wrap">
+              <label for="sortSelect" class="sr-only">Saralash</label>
+              <select id="sortSelect" class="sort-select" aria-label="Mahsulotlarni saralash">
+                <option value="featured">Saralash: Tavsiya etilgan</option>
+                <option value="price-asc">Narx: arzondan qimmatga</option>
+                <option value="price-desc">Narx: qimmatdan arzonga</option>
+                <option value="name-asc">Alifbo bo‘yicha: A – Z</option>
+                <option value="name-desc">Alifbo bo‘yicha: Z – A</option>
+                <option value="discount-desc">Chegirma: kattasidan kichigiga</option>
+              </select>
+            </div>
+
+            <button type="button" class="reset-filters-btn" id="resetFiltersBtn">Filtrlarni tozalash</button>
+          </div>
+        </div>
+
+        <div class="product-grid catalog-grid" id="catalogGrid"></div>
+
+        <div class="empty-state hidden" id="catalogEmptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </div>
+          <h3>Hech qanday mahsulot topilmadi</h3>
+          <p>Qidiruv so‘zini o‘zgartirib ko‘ring yoki tanlangan filtrlarni tozalang.</p>
+          <button type="button" class="btn-primary-green" id="emptyResetBtn">Barcha mahsulotlarni ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorites Page / Section -->
+    <section class="favorites-section" id="favorites-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-pill pill-red">Sevimlilar ro‘yxati</span>
+            <h2>Saqlangan sevimli mahsulotlaringiz</h2>
+          </div>
+          <div class="favorites-toolbar-actions">
+            <button type="button" class="btn-outline-green" id="addAllFavoritesBtn">Hammasini savatga qo‘shish</button>
+            <button type="button" class="btn-text-danger" id="clearFavoritesBtn">Ro‘yxatni tozalash</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="favoritesGrid"></div>
+
+        <div class="empty-state" id="favoritesEmptyState">
+          <div class="empty-icon empty-heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Sevimlilar ro‘yxati hozircha bo‘sh</h3>
+          <p>Yoqtirgan mahsulotlaringizdagi yurakcha belgisini bosing — ular keyingi xaridlar uchun shu yerda saqlanadi.</p>
+          <a href="#catalog-section" class="btn-primary-green">Katalogdan tanlash</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Info & FAQ Section -->
+    <section class="delivery-faq-section" id="delivery-faq">
+      <div class="container">
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>45 daqiqada yetkazish</h3>
+            <p>Korzinka Go kuryerlari buyurtmangizni eng yaqin do‘kon yoki dark-stordan tezkor yetkazib beradi.</p>
+          </div>
+          <div class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            </div>
+            <h3>150 000 so‘mdan bepul</h3>
+            <p>Buyurtma summasi 150 000 so‘mga yetsa yetkazib berish bepul, undan kamida — atigi 15 000 so‘m.</p>
+          </div>
+          <div class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Yaroqlilik kafolati</h3>
+            <p>Yig‘uvchilar har bir meva, sut va go‘sht mahsulotining yangiligi va muddatini sinchiklab tekshiradi.</p>
+          </div>
+          <div class="delivery-card">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+            <h3>Qulay to‘lov turlari</h3>
+            <p>Uzcard, HUMO, Visa, Mastercard orqali onlayn yoki buyurtmani qabul qilishda naqd/terminal orqali to‘lang.</p>
+          </div>
+        </div>
+
+        <div class="faq-wrapper">
+          <div class="faq-intro">
+            <span class="section-pill pill-green">Ko‘p so‘raladigan savollar</span>
+            <h2>Yetkazib berish va xizmatlar haqida FAQ</h2>
+            <p>Korzinka onlayn xaridlari, yetkazish vaqti, Korzinka Plus bonuslari va narx kafolati bo‘yicha asosiy savollarga javoblar.</p>
+            <div class="faq-support-box">
+              <strong>Qo‘llab-quvvatlash markazi</strong>
+              <a href="tel:+998781401414">+998 78 140 14 14</a>
+              <span>Har kuni 08:00 dan 23:00 gacha</span>
+            </div>
+          </div>
+
+          <div class="faq-accordion" id="faqAccordion">
+            <div class="faq-item active">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>Yetkazib berish qancha vaqt oladi va narxi qancha?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer">
+                <p>Toshkent shahri va asosiy hududlarda standart tezkor yetkazib berish o‘rtacha 45–60 daqiqa ichida amalga oshiriladi. 150 000 so‘m va undan yuqori buyurtmalar uchun yetkazib berish bepul, undan kichik buyurtmalar uchun 15 000 so‘mni tashkil etadi.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>“Narxiga Javob” dasturi qanday ishlaydi?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer">
+                <p>Agar siz xarid qilgan aynan bir xil mahsulotni boshqa yirik chakana savdo tarmog‘ida arzonroq narxda topsangiz, Korzinka ilovasi orqali murojaat qilib, Korzinka Plus kartangizga bonus shaklida kompensatsiya olishingiz mumkin.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Korzinka Plus bonuslari qanday to‘planadi?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer">
+                <p>Har bir xariddan 1% bazaviy keshbek hamda oylik va choraklik retro-bonuslar tufayli 3% gacha bonus ballari yig‘iladi. 1 bonus = 1 so‘m qiymatida keyingi xaridlarga sarflanadi.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Agar tanlagan mahsulotim omborda tugab qolsa-chi?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer">
+                <p>Buyurtma yig‘ilayotganda yig‘uvchi siz bilan bog‘lanib, o‘xshash brend yoki vazndagi muqobil mahsulotni taklif qiladi yoxud sizning roziligingiz bilan savatdan chiqaradi.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Mahsulotlarni qaytarish yoki almashtirish mumkinmi?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer">
+                <p>Ha, sifatiga eʼtiroz bo‘lgan yoki noto‘g‘ri yetkazilgan mahsulotlarni kuryer orqali yoki +998 78 140 14 14 qo‘llab-quvvatlash markaziga murojaat qilib tezkor almashtirishingiz yoki pulni qaytarib olishingiz mumkin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Korzinka Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand-logo footer-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="#FFFFFF"/>
+                <path d="M11 16h18l-2 12H13L11 16z" stroke="#008F42" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M15.5 16l3.5-5.5M24.5 16L21 10.5" stroke="#008F42" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M16.5 20.5v4M20 20.5v4M23.5 20.5v4" stroke="#008F42" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">korzinka</span>
+              <span class="brand-tag">O‘zbekiston • 1996-yildan beri</span>
+            </span>
+          </a>
+          <p class="footer-desc">O‘zbekistonning eng yirik supermarketlar tarmog‘i. 250 dan ortiq do‘konlar, Korzinka Mahalla va Korzinka Go tezkor yetkazib berish xizmati.</p>
+          <p class="footer-legal-address">
+            “Anglesey Food” XK MChJ<br>
+            100015, Toshkent sh., Yakkasaroy tumani,<br>
+            Kichik Xalqa yo‘li ko‘chasi, 120-uy
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Katalog</h4>
+          <ul>
+            <li><a href="#catalog-section" data-footer-cat="fruits-vegetables">Meva va sabzavotlar</a></li>
+            <li><a href="#catalog-section" data-footer-cat="meat-poultry">Go‘sht va parranda</a></li>
+            <li><a href="#catalog-section" data-footer-cat="dairy">Sut mahsulotlari</a></li>
+            <li><a href="#catalog-section" data-footer-cat="bakery">Non va pishiriqlar</a></li>
+            <li><a href="#catalog-section" data-footer-cat="drinks">Ichimliklar</a></li>
+            <li><a href="#catalog-section" data-footer-cat="grocery">Baqqollik mahsulotlari</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Xaridorlarga</h4>
+          <ul>
+            <li><a href="#weekly-offers">Hafta aksiyalari</a></li>
+            <li><a href="#special-discounts">Narxiga Javob</a></li>
+            <li><a href="#delivery-faq">Yetkazib berish shartlari</a></li>
+            <li><a href="#delivery-faq">Ko‘p so‘raladigan savollar</a></li>
+            <li><a href="#favorites-section">Sevimli mahsulotlar</a></li>
+            <li><button type="button" class="footer-link-btn" id="footerAuthLink">Korzinka Plus kabineti</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-col">
+          <h4>Aloqa va ilova</h4>
+          <a href="tel:+998781401414" class="footer-phone">+998 78 140 14 14</a>
+          <a href="mailto:info@korzinka.uz" class="footer-email">info@korzinka.uz</a>
+          <p class="footer-hours">Qo‘llab-quvvatlash: har kuni 08:00 – 23:00</p>
+
+          <div class="footer-app-badges">
+            <button type="button" class="app-pill-btn" data-app-store="App Store">
+              <span>App Store</span>
+              <small>Korzinka Go</small>
+            </button>
+            <button type="button" class="app-pill-btn" data-app-store="Google Play">
+              <span>Google Play</span>
+              <small>Korzinka Go</small>
+            </button>
+          </div>
+
+          <div class="payment-badges" aria-label="Qabul qilinadigan to‘lov tizimlari">
+            <span>UZCARD</span>
+            <span>HUMO</span>
+            <span>VISA</span>
+            <span>Mastercard</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Korzinka Uzbekistan (“Anglesey Food” XK MChJ). O‘quv va namoyish interfeysi.</p>
+        <div class="footer-bottom-links">
+          <a href="#delivery-faq">Ommaviy oferta</a>
+          <a href="#delivery-faq">Maxfiylik siyosati</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Slide-Over Sidebar -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-label="Xarid savati">
+    <div class="cart-head">
+      <div>
+        <h3>Xarid savati</h3>
+        <span class="cart-head-sub" id="cartItemsSummary">0 ta mahsulot</span>
+      </div>
+      <div class="cart-head-actions">
+        <button type="button" class="cart-clear-btn" id="clearCartBtn">Tozalash</button>
+        <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Savatni yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="delivery-progress-box" id="deliveryProgressBox">
+      <div class="progress-text" id="deliveryProgressText">Bepul yetkazish uchun yana 150 000 so‘mlik mahsulot qo‘shing</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="deliveryProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="cart-body" id="cartBody">
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <div class="cart-empty-state" id="cartEmptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </div>
+        <h4>Savatingiz bo‘sh</h4>
+        <p>Katalogdan yangi va foydali mahsulotlarni qo‘shing.</p>
+        <button type="button" class="btn-primary-green" id="cartExploreBtn">Xaridni boshlash</button>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-code-form" id="promoCodeForm">
+        <input type="text" id="promoCodeInput" placeholder="Promokod (masalan: KORZINKA10)" aria-label="Promokod kiriting">
+        <button type="submit">Qo‘llash</button>
+      </form>
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Mahsulotlar qiymati</span>
+          <strong id="cartSubtotalVal">0 so‘m</strong>
+        </div>
+        <div class="total-row discount-row hidden" id="cartPromoRow">
+          <span>Promokod chegirmasi (10%)</span>
+          <strong id="cartPromoVal">-0 so‘m</strong>
+        </div>
+        <div class="total-row">
+          <span>Yetkazib berish</span>
+          <strong id="cartDeliveryVal">0 so‘m</strong>
+        </div>
+        <div class="total-row grand-total">
+          <span>Jami to‘lov</span>
+          <strong id="cartFinalVal">0 so‘m</strong>
+        </div>
+      </div>
+      <button type="button" class="checkout-btn" id="checkoutBtn">Buyurtmani rasmiylashtirish</button>
+    </div>
+  </aside>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop hidden" id="productModalBackdrop">
+    <div class="modal-dialog product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" class="modal-close-btn" id="closeProductModalBtn" aria-label="Oynani yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="product-modal-grid">
+        <div class="modal-image-box">
+          <span class="modal-discount-badge hidden" id="modalDiscountBadge">-20%</span>
+          <img id="modalProductImg" src="" alt="">
+        </div>
+
+        <div class="modal-info-box">
+          <div class="modal-meta-row">
+            <span class="modal-category-pill" id="modalCategoryPill"></span>
+            <span class="modal-stock-pill" id="modalStockPill"></span>
+          </div>
+          <h2 id="modalProductTitle"></h2>
+          <p class="modal-brand-weight" id="modalBrandWeight"></p>
+
+          <div class="modal-price-block">
+            <span class="modal-current-price" id="modalCurrentPrice"></span>
+            <span class="modal-old-price hidden" id="modalOldPrice"></span>
+            <span class="modal-savings hidden" id="modalSavings"></span>
+          </div>
+
+          <p class="modal-description" id="modalDescription"></p>
+
+          <div class="modal-specs-box" id="modalSpecsBox"></div>
+
+          <div class="modal-actions-row">
+            <div class="qty-stepper modal-qty-stepper">
+              <button type="button" id="modalQtyMinus" aria-label="Miqdorni kamaytirish">&minus;</button>
+              <span id="modalQtyValue">1</span>
+              <button type="button" id="modalQtyPlus" aria-label="Miqdorni oshirish">+</button>
+            </div>
+            <button type="button" class="btn-primary-green modal-add-btn" id="modalAddToCartBtn">Savatga qo‘shish</button>
+            <button type="button" class="modal-fav-btn" id="modalFavBtn" aria-label="Sevimlilarga qo‘shish">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="similar-products-block">
+        <h3>O‘xshash mahsulotlar</h3>
+        <div class="similar-grid" id="similarProductsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Selector Modal -->
+  <div class="modal-backdrop hidden" id="locationModalBackdrop">
+    <div class="modal-dialog compact-modal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle">
+      <div class="compact-modal-head">
+        <h3 id="locationModalTitle">Yetkazib berish hududini tanlang</h3>
+        <button type="button" class="icon-close-btn" id="closeLocationModalBtn" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="compact-modal-sub">Tanlangan hududga qarab eng yaqin Korzinka do‘koni va tezkor yetkazish vaqti aniqlanadi.</p>
+      <div class="location-options-grid" id="locationOptionsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Login / Registration Modal -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop">
+    <div class="modal-dialog compact-modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="compact-modal-head">
+        <h3 id="authModalTitle">Korzinka Plus kabineti</h3>
+        <button type="button" class="icon-close-btn" id="closeAuthModalBtn" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="authFormsWrap">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Kirish</button>
+          <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Ro‘yxatdan o‘tish</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="form-field">
+            <label for="loginPhone">Telefon raqamingiz</label>
+            <input type="tel" id="loginPhone" placeholder="+998 90 123 45 67" required>
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Parol</label>
+            <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required minlength="4">
+          </div>
+          <button type="submit" class="btn-primary-green auth-submit-btn">Tizimga kirish</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <div class="form-field">
+            <label for="regName">Ism va familiyangiz</label>
+            <input type="text" id="regName" placeholder="Masalan: Azizbek Karimov" required minlength="2">
+          </div>
+          <div class="form-field">
+            <label for="regPhone">Telefon raqamingiz</label>
+            <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" required>
+          </div>
+          <div class="form-field">
+            <label for="regPassword">Parol yarating</label>
+            <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" required minlength="6">
+          </div>
+          <button type="submit" class="btn-primary-green auth-submit-btn">Ro‘yxatdan o‘tish va Korzinka Plus olish</button>
+        </form>
+      </div>
+
+      <div id="authProfileWrap" class="auth-profile hidden">
+        <div class="korzinka-card-preview">
+          <div class="card-top-row">
+            <span>Korzinka Plus</span>
+            <strong>Faol karta</strong>
+          </div>
+          <div class="card-balance">
+            <small>Yig‘ilgan keshbek</small>
+            <strong>24 500 so‘m</strong>
+          </div>
+          <div class="card-holder">
+            <span id="profileUserName">Foydalanuvchi</span>
+            <span id="profileUserPhone">+998 90 000 00 00</span>
+          </div>
+        </div>
+        <button type="button" class="btn-text-danger logout-btn" id="logoutBtn">Hisobdan chiqish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModalBackdrop">
+    <div class="modal-dialog compact-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+      <div class="compact-modal-head">
+        <h3 id="checkoutModalTitle">Buyurtmani tasdiqlash</h3>
+        <button type="button" class="icon-close-btn" id="closeCheckoutModalBtn" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="checkoutForm" class="auth-form">
+        <div class="form-field">
+          <label for="orderAddress">Manzil (ko‘cha, uy, xonadon)</label>
+          <input type="text" id="orderAddress" placeholder="Chilonzor 9-mavze, 14-uy, 22-xonadon" required>
+        </div>
+        <div class="form-field">
+          <label for="orderPhone">Aloqa telefoni</label>
+          <input type="tel" id="orderPhone" placeholder="+998 90 123 45 67" required>
+        </div>
+        <div class="form-field">
+          <label for="orderPayment">To‘lov usuli</label>
+          <select id="orderPayment" class="sort-select full-width">
+            <option value="uzcard">UZCARD / HUMO onlayn</option>
+            <option value="visa">VISA / Mastercard</option>
+            <option value="cash">Kuryerga naqd pul</option>
+          </select>
+        </div>
+        <div class="checkout-summary-pill">
+          <span>Jami to‘lov:</span>
+          <strong id="checkoutFinalAmount">0 so‘m</strong>
+        </div>
+        <button type="submit" class="btn-primary-green auth-submit-btn">Buyurtma berish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
